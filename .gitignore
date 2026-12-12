@@ -8,3 +8,4 @@ images/
 __pycache__/
 build-llama-vk-patch/
 local.env
+build-release/

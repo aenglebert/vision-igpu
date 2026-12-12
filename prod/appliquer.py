@@ -24,7 +24,7 @@ M = chemin("VISION_MODELES")
 
 def vision(budget):
     return {
-        "exe": str(ICI / "build/strata-vision-vk"),
+        "exe": str(ICI / "build/strata-vision-radeon-igpu"),
         # F16 + FFN complétées par des zéros 4304 -> 4352 (outils/mmproj_pad_ffn.py) : sortie identique bit à bit, ~-7 % de temps
         "mmproj": str(ICI / "modeles/mmproj-Qwen4-35B-A3B-Vision-F16-ff4352.gguf"),
         "model": f"{M}/" + chemin("VISION_MODELE_TEXTE"),
@@ -63,7 +63,7 @@ def main():
     if not sauve.exists():
         shutil.copy2(CONFIG, sauve)
     cfg["vision"] = apres
-    cfg["_note_vision"] = (f"Encodeur d'images sur l'iGPU AMD (strata-vision-vk, mtmd + ggml Vulkan local, mmproj F16 FFN 4352, {a.budget} jetons), "
+    cfg["_note_vision"] = (f"Encodeur d'images sur l'iGPU AMD (strata-vision-radeon-igpu, mtmd + ggml Vulkan local, mmproj F16 FFN 4352, {a.budget} jetons), "
                            f"banc ~/Dev/projects/llm/vision-igpu. Retour : {sauve.name} (ou prod/retour.sh).")
     CONFIG.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
     print(f"\nécrit {CONFIG} (sauvegarde {sauve}). Redémarrage à la main : systemctl --user restart agent-local-modele.service")

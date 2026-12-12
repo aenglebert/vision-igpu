@@ -7,13 +7,13 @@
 #
 # Other options: --mmproj <BF16 mmproj.gguf> --model <text model .gguf> (default: taken from the config's "vision" section),
 # --budget N (image tokens, default 1024), --dir <install dir> (default ~/.local/share/vision-igpu),
-# --binary <path> (use a strata-vision-vk you built instead of downloading the release).
+# --binary <path> (use a strata-vision-radeon-igpu you built instead of downloading the release).
 # Needs no root.  Nothing outside --dir is written, except the config with --apply / --restore.
 set -eu
 
-VERSION=0.1.0
+VERSION=0.2.0
 URL="https://github.com/aenglebert/vision-igpu/releases/download/v$VERSION"
-TARBALL="strata-vision-vk-$VERSION-linux-x86_64.tar.gz"
+TARBALL="strata-vision-radeon-igpu-$VERSION-linux-x86_64.tar.gz"
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 CONFIG= MMPROJ= MODEL= BUDGET=1024 BINARY= APPLY=0 RESTORE=0
@@ -50,7 +50,7 @@ say "1/6 system"
 GLIBC=$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $2}')
 echo "glibc ${GLIBC:-unknown} (the release binary needs 2.38 or newer)"
 if [ -z "$BINARY" ] && [ -n "$GLIBC" ] && [ "$(printf '2.38\n%s\n' "$GLIBC" | sort -V | head -n 1)" != 2.38 ]; then
-    die "glibc $GLIBC is older than 2.38: build from source (README.md) and pass --binary build/strata-vision-vk"
+    die "glibc $GLIBC is older than 2.38: build from source (README.md) and pass --binary build/strata-vision-radeon-igpu"
 fi
 VK=
 for d in /usr/lib /usr/lib64 /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu /lib64; do
@@ -70,7 +70,7 @@ echo "Vulkan loader $VK, RADV $RADV"
 
 say "2/6 encoder binary"
 mkdir -p "$DIR/bin" "$DIR/models"
-EXE="$DIR/bin/strata-vision-vk"
+EXE="$DIR/bin/strata-vision-radeon-igpu"
 if [ -n "$BINARY" ]; then
     cp "$BINARY" "$EXE"
     echo "copied $BINARY"
@@ -81,7 +81,7 @@ else
     curl -fL --proto '=https' -o "$T/SHA256SUMS" "$URL/SHA256SUMS"
     (cd "$T" && grep " $TARBALL\$" SHA256SUMS | sha256sum -c -) || die "checksum mismatch"
     tar -xzf "$T/$TARBALL" -C "$DIR"
-    mv "$DIR/strata-vision-vk-$VERSION-linux-x86_64/strata-vision-vk" "$EXE"
+    mv "$DIR/strata-vision-radeon-igpu-$VERSION-linux-x86_64/strata-vision-radeon-igpu" "$EXE"
     rm -rf "$T"
 fi
 chmod +x "$EXE"

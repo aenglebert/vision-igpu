@@ -5,7 +5,7 @@
     python3 outils/banc.py compare --ref cpu8 --test vk16 --budget 300
     python3 outils/banc.py tableau
 
-Lecteurs (voir LECTEURS) : le strata-vision de la prod (CPU, 8 ou 16 fils) et strata-vision-vk (iGPU, mmproj BF16 ou F16, ou CPU ggml).
+Lecteurs (voir LECTEURS) : le strata-vision de la prod (CPU, 8 ou 16 fils) et strata-vision-radeon-igpu (iGPU, mmproj BF16 ou F16, ou CPU ggml).
 Chaque lecteur parle le protocole de Strata : READY / ENC <image> <sortie> -> OK <n> <nx> <ny> <ms> / QUIT.
 Les fichiers vont dans out/<lecteur>/<budget>/<image>.sve ; les mesures dans mesures.jsonl (écrasé par clé lecteur+budget+image).
 """
@@ -32,7 +32,7 @@ MMPROJ16 = str(ICI / "modeles/mmproj-Qwen4-35B-A3B-Vision-F16.gguf")
 MMPROJ16P = str(ICI / "modeles/mmproj-Qwen4-35B-A3B-Vision-F16-ff4352.gguf")   # FFN complétées à 4352 (outils/mmproj_pad_ffn.py)
 MODELE = f"{M}/" + chemin("VISION_MODELE_TEXTE")
 STRATA = chemin("STRATA_VISION_CPU")
-VK = str(ICI / "build/strata-vision-vk")
+VK = str(ICI / "build/strata-vision-radeon-igpu")
 
 LECTEURS = {
     "cpu8": ([STRATA, "--mmproj", MMPROJ, "--model", MODELE, "--threads", "8"], {"CUDA_VISIBLE_DEVICES": "-1"}),

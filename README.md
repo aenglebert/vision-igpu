@@ -35,9 +35,9 @@ git clone https://github.com/aenglebert/vision-igpu && cd vision-igpu
 ./install.sh --config /path/to/strata-<model>.json --apply
 ```
 
-What `install.sh` does: checks for `libvulkan.so.1` and the RADV driver file, downloads the release tarball and checks its SHA-256, runs `strata-vision-vk --list-devices` (it must report an integrated GPU), reads `mmproj` and `model` from the config's `"vision"` section, converts the mmproj to F16 with padded FFN (in a private Python venv with `numpy` and `gguf` from PyPI), encodes a generated test picture, and prints the new `"vision"` section. Everything goes to `~/.local/share/vision-igpu` (`--dir` to change it). Without `--apply` the config is not touched. Other options: `--mmproj`, `--model`, `--budget N` (image tokens, default 1024), `--binary <path>` (use a binary you built). Run `./install.sh --help` for the list.
+What `install.sh` does: checks for `libvulkan.so.1` and the RADV driver file, downloads the release tarball and checks its SHA-256, runs `strata-vision-radeon-igpu --list-devices` (it must report an integrated GPU), reads `mmproj` and `model` from the config's `"vision"` section, converts the mmproj to F16 with padded FFN (in a private Python venv with `numpy` and `gguf` from PyPI), encodes a generated test picture, and prints the new `"vision"` section. Everything goes to `~/.local/share/vision-igpu` (`--dir` to change it). Without `--apply` the config is not touched. Other options: `--mmproj`, `--model`, `--budget N` (image tokens, default 1024), `--binary <path>` (use a binary you built). Run `./install.sh --help` for the list.
 
-**Check that it works.** After the restart, send a picture to Strata. While it is being read, `pgrep -a strata-vision-vk` shows the encoder, and `nvidia-smi` (if you have an NVIDIA card) shows no new process. The reader is started with the first picture and stopped after 10 minutes without one.
+**Check that it works.** After the restart, send a picture to Strata. While it is being read, `pgrep -af strata-vision-radeon-igpu` shows the encoder, and `nvidia-smi` (if you have an NVIDIA card) shows no new process. The reader is started with the first picture and stopped after 10 minutes without one.
 
 **Roll back.** `./install.sh --config /path/to/strata-<model>.json --restore` puts back the copy saved as `<config>.before-vision-igpu`; restart Strata.
 
@@ -80,12 +80,12 @@ git -C deps/llama.cpp checkout -q FETCH_HEAD
 git -C deps/llama.cpp apply ../../patches/ggml-vulkan-gcn.patch
 
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target strata-vision-vk
+cmake --build build --target strata-vision-radeon-igpu
 
-./build/strata-vision-vk --list-devices      # must end with "OK integrated GPU usable: ..."
+./build/strata-vision-radeon-igpu --list-devices      # must end with "OK integrated GPU usable: ..."
 ```
 
-The result, `build/strata-vision-vk`, depends only on `libvulkan.so.1`, `libstdc++`, `libgcc_s`, `libm` and `libc`. `-DLLAMA_SRC=<path>` uses a llama.cpp tree elsewhere; `-DLLAMA_BUILD=<dir>` links an existing shared-library Vulkan build of that tree instead of building it. `outils/build_release.sh` makes the portable release tarball (static libstdc++, no source paths, stripped, `-DGGML_NATIVE=OFF` with AVX2).
+The result, `build/strata-vision-radeon-igpu`, depends only on `libvulkan.so.1`, `libstdc++`, `libgcc_s`, `libm` and `libc`. `-DLLAMA_SRC=<path>` uses a llama.cpp tree elsewhere; `-DLLAMA_BUILD=<dir>` links an existing shared-library Vulkan build of that tree instead of building it. `outils/build_release.sh` makes the portable release tarball (static libstdc++, no source paths, stripped, `-DGGML_NATIVE=OFF` with AVX2).
 
 ## Prepare the mmproj by hand
 
@@ -107,7 +107,7 @@ Replace the `"vision"` section of your `strata-<model>.json` (keep the `"model"`
 
 ```json
 "vision": {
-  "exe": "/abs/path/strata-vision-vk",
+  "exe": "/abs/path/strata-vision-radeon-igpu",
   "mmproj": "/abs/path/mmproj-F16-ffpad.gguf",
   "model": "/abs/path/<text model>.gguf",
   "gpu": false,
@@ -127,9 +127,9 @@ This was tested with a Strata checkout from early December 2026 (`serve/server.p
 ## Runtime flags and environment
 
 ```
-strata-vision-vk --mmproj <mmproj.gguf> --model <text model .gguf> [--max-tokens N] [--min-tokens N] [--threads N]
+strata-vision-radeon-igpu --mmproj <mmproj.gguf> --model <text model .gguf> [--max-tokens N] [--min-tokens N] [--threads N]
                  [--vk-device N | --cpu] [--flash-attn auto|on|off] [--prec defaut|mm|tout|fa16] [--no-warmup] [--quiet]
-strata-vision-vk --list-devices
+strata-vision-radeon-igpu --list-devices
 ```
 
 - `--max-tokens N`: image token budget; a picture that would exceed N + N/8 tokens is refused, like `strata-vision`.
@@ -161,7 +161,7 @@ Same as Strata's `strata-vision` (`tools/vision/own/own_reader.h` in Strata):
 
 ## Benchmarks
 
-Machine: Ryzen 7 5800H (8 cores / 16 threads), Radeon Vega 8 iGPU (gfx90c, 8 CU, 2.0 GHz), DDR4-3200 dual channel, Mesa 26.3.1, Linux 6.18. Model: Qwen4-35B-A3B vision tower (27 layers, width 1152, full attention). Pictures: synthetic test images from `outils/images_test.py` (gradients, patterns, text, fake invoices and screenshots): 12 at budget 300, 6 at 1024 and 1600. Time = protocol time per picture (preprocessing + tower + writing the file), median, load time excluded (~0.8 s). The CPU reference is Strata's own `strata-vision` (its own tower, BF16 mmproj) with `--threads 8`; 16 threads were slower (3,481 / 19,924 / 33,931 ms) because of SMT and the language model running on the same cores. The iGPU runs `strata-vision-vk` with the F16, FFN-padded mmproj and the defaults above.
+Machine: Ryzen 7 5800H (8 cores / 16 threads), Radeon Vega 8 iGPU (gfx90c, 8 CU, 2.0 GHz), DDR4-3200 dual channel, Mesa 26.3.1, Linux 6.18. Model: Qwen4-35B-A3B vision tower (27 layers, width 1152, full attention). Pictures: synthetic test images from `outils/images_test.py` (gradients, patterns, text, fake invoices and screenshots): 12 at budget 300, 6 at 1024 and 1600. Time = protocol time per picture (preprocessing + tower + writing the file), median, load time excluded (~0.8 s). The CPU reference is Strata's own `strata-vision` (its own tower, BF16 mmproj) with `--threads 8`; 16 threads were slower (3,481 / 19,924 / 33,931 ms) because of SMT and the language model running on the same cores. The iGPU runs `strata-vision-radeon-igpu` with the F16, FFN-padded mmproj and the defaults above.
 
 | budget (tokens) | CPU, 8 threads | iGPU | speed-up |
 | --- | ---: | ---: | ---: |
@@ -183,11 +183,11 @@ Profile at 1024 tokens: attention is ~50 % of the GPU time and runs at ~25 % of 
 - **One iGPU reset was seen.** At budget 1600 with ggml's default Vulkan submits, the kernel logged one `ring comp_1.1.0 timeout` and reset the iGPU (it also drives the display; the desktop session survived). Mitigation: one node per submit (`GGML_VK_MAX_NODES_PER_SUBMIT=1`, the default here, ~8 % slower), no reset since in several dozen encodes at 1024/1600; if the context is lost anyway the encoder exits with code 4 and an elastic Strata reader restarts it at the next picture. The cause was not established, so the risk is reduced, not excluded.
 - **It still shares memory bandwidth with the language model.** While a picture is encoded in a loop, Strata's generation throughput dropped by 39–46 % with the iGPU encoder and by 50 % with the CPU encoder (noisy, 3 requests), but the iGPU finishes in half the time.
 - Only the Qwen4-35B-A3B mmproj (projector `qwen3vl_merger`) was tested. The prebuilt binary is Linux x86_64 with AVX2 and needs glibc 2.38 or newer. It was built on Arch and also run in an Ubuntu 24.04 container (glibc 2.39, Ubuntu's own Mesa) on the same iGPU: same token grid, minimum per-token cosine 0.99984 against the Arch run on one test picture.
-- Related upstream work: Strata [PR #6069](https://github.com/Niko1221/Strata/pull/6069) proposes a Vulkan reader for Intel iGPUs on Windows, built inside Strata, with the same file name `strata-vision-vk`.
+- Related upstream work: Strata [PR #6069](https://github.com/Niko1221/Strata/pull/6069) proposes a Vulkan reader for Intel iGPUs on Windows, built inside Strata and named `strata-vision-vk`. This encoder was named `strata-vision-vk` in v0.1.0 and is `strata-vision-radeon-igpu` since v0.2.0, so the two never clash (that PR's server also passes `--flash-attn off` to any reader named `strata-vision-vk`, which would slow this one down).
 
 ## Repository
 
-- `src/strata_vision_vk.cpp` — the encoder; `strata_prep/` — Strata's pixel preprocessing (MIT, copied from Strata).
+- `src/strata_vision_radeon_igpu.cpp` — the encoder; `strata_prep/` — Strata's pixel preprocessing (MIT, copied from Strata).
 - `patches/ggml-vulkan-gcn.patch` — the ggml-vulkan patch.
 - `install.sh` — quick install; `outils/strata_config.py` — reads / writes the Strata config section.
 - `outils/` — benchmark (`banc.py`), test-image generator, mmproj conversion, release build. Machine paths for the benchmark go in `local.env` (copy `local.env.exemple`).

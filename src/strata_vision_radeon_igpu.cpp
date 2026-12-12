@@ -1,9 +1,9 @@
-// strata-vision-vk : le lecteur d'images de Strata (même protocole, même fichier) sur l'iGPU AMD via llama.cpp/mtmd + ggml Vulkan.
+// strata-vision-radeon-igpu : le lecteur d'images de Strata (même protocole, même fichier) sur l'iGPU AMD via llama.cpp/mtmd + ggml Vulkan.
 //
-//   strata-vision-vk --mmproj <mmproj.gguf> --model <modèle texte .gguf> [--threads N] [--max-tokens N] [--min-tokens N]
+//   strata-vision-radeon-igpu --mmproj <mmproj.gguf> --model <modèle texte .gguf> [--threads N] [--max-tokens N] [--min-tokens N]
 //                    [--vk-device N | --cpu] [--flash-attn auto|on|off] [--prec defaut|mm|tout]  (défaut : tout = accumulateurs F32)
 //                    [--no-warmup] [--quiet]
-//   strata-vision-vk --list-devices      (liste les GPU Vulkan vus ; code 0 si un iGPU est utilisable)
+//   strata-vision-radeon-igpu --list-devices      (liste les GPU Vulkan vus ; code 0 si un iGPU est utilisable)
 //   (--gpu, --tower, --flash-attn et --no-warmup de strata-vision sont acceptés : server.py peut les passer)
 //
 // Protocole (identique à tools/vision/own/own_reader.h de Strata) :
@@ -104,12 +104,12 @@ int main(int argc, char** argv) {
         else if (a == "--quiet") quiet_logs = true;
         else if (a == "--no-warmup") warmup = false;
         else if (a == "--list-devices") list_only = true;
-        else if (a == "--version") { std::printf("strata-vision-vk\n"); return 0; }
+        else if (a == "--version") { std::printf("strata-vision-radeon-igpu\n"); return 0; }
         else { std::fprintf(stderr, "unknown argument %s\n", a.c_str()); return 2; }
     }
     if (!list_only && (mmproj.empty() || model.empty())) {
-        std::fprintf(stderr, "usage: strata-vision-vk --mmproj <mmproj.gguf> --model <text model .gguf> [--threads N] [--max-tokens N] [--vk-device N | --cpu]\n"
-                             "       strata-vision-vk --list-devices\n");
+        std::fprintf(stderr, "usage: strata-vision-radeon-igpu --mmproj <mmproj.gguf> --model <text model .gguf> [--threads N] [--max-tokens N] [--vk-device N | --cpu]\n"
+                             "       strata-vision-radeon-igpu --list-devices\n");
         return 2;
     }
     // la RTX ne doit jamais être touchée : seul l'ICD RADV est chargé (sauf si l'appelant a déjà choisi ses pilotes)
@@ -119,7 +119,7 @@ int main(int argc, char** argv) {
         for (const char* c : {"/usr/share/vulkan/icd.d/radeon_icd.json", "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
                               "/etc/vulkan/icd.d/radeon_icd.json", "/etc/vulkan/icd.d/radeon_icd.x86_64.json"})
             if (FILE* f = std::fopen(c, "r")) { std::fclose(f); icd = c; break; }
-        if (!icd) std::fprintf(stderr, "strata-vision-vk: RADV driver file (radeon_icd*.json) not found, letting the Vulkan loader choose; "
+        if (!icd) std::fprintf(stderr, "strata-vision-radeon-igpu: RADV driver file (radeon_icd*.json) not found, letting the Vulkan loader choose; "
                                        "only an integrated GPU will be accepted\n");
     }
     if (icd && !std::getenv("VK_DRIVER_FILES") && !std::getenv("VK_ICD_FILENAMES"))
@@ -152,7 +152,7 @@ int main(int argc, char** argv) {
             ggml_backend_dev_t d = ggml_backend_dev_get(i);
             const auto t = ggml_backend_dev_type(d);
             if (t != GGML_BACKEND_DEVICE_TYPE_GPU && t != GGML_BACKEND_DEVICE_TYPE_IGPU) continue;
-            std::fprintf(list_only ? stdout : stderr, "strata-vision-vk: device %d: %s (%s)%s\n", k, ggml_backend_dev_name(d), ggml_backend_dev_description(d),
+            std::fprintf(list_only ? stdout : stderr, "strata-vision-radeon-igpu: device %d: %s (%s)%s\n", k, ggml_backend_dev_name(d), ggml_backend_dev_description(d),
                          t == GGML_BACKEND_DEVICE_TYPE_IGPU ? " integrated GPU" : " discrete GPU");
             if ((vk_device < 0 && t == GGML_BACKEND_DEVICE_TYPE_IGPU && !dev) || vk_device == k) dev = d;
             ++k;
@@ -193,7 +193,7 @@ int main(int argc, char** argv) {
     if (!ctx) return fail("cannot load the vision encoder " + mmproj + " (mtmd)", 1);
     if (!mtmd_support_vision(ctx)) return fail("the mmproj has no vision encoder", 1);
     const int n_embd = geo.out_dim;   // llama_model_n_embd_inp vaut 0 avec vocab_only ; la largeur de sortie du mmproj (2048)
-    std::fprintf(stderr, "strata-vision-vk: loaded in %.1f s on %s, n_embd %d, limit %d tokens\n",
+    std::fprintf(stderr, "strata-vision-radeon-igpu: loaded in %.1f s on %s, n_embd %d, limit %d tokens\n",
                  std::chrono::duration<double>(clock::now() - load_t0).count(), cpu ? "the CPU (ggml)" : ggml_backend_dev_description(dev), n_embd,
                  max_tokens);
 

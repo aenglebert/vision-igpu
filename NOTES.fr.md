@@ -13,7 +13,7 @@
   calculées par le moteur à partir de nx, ny (ligne `GENI`).
 - Une image au-delà de budget + 1/8 est refusée (`ERR the picture became ...`).
 
-## strata-vision-vk (src/strata_vision_vk.cpp)
+## strata-vision-radeon-igpu (src/strata_vision_radeon_igpu.cpp)
 
 - Préparation des pixels = celle de Strata (strata_prep/, copiée de strata-0228 : stb_image, smart_resize, bicubique exact Pillow,
   remplissage centré) ; mtmd reçoit l'image déjà à sa taille (sa mise à l'échelle est une copie ; vérifié par le nombre de jetons).
@@ -160,7 +160,7 @@ Cause exacte non établie (une tâche de calcul de Xorg affamée ?), donc risque
 ## Brancher en prod (préparé, PAS appliqué)
 
 `python3 prod/appliquer.py` (aperçu) puis `--ecrire [--budget 1024]` et `systemctl --user restart agent-local-modele.service`
-à un moment calme. Section vision : exe strata-vision-vk (lié à build-llama-vk-patch), mmproj F16 à FFN 4352, `gpu: false` (aucune VRAM demandée à la RTX), `elastic: true`
+à un moment calme. Section vision : exe strata-vision-radeon-igpu (lié à build-llama-vk-patch), mmproj F16 à FFN 4352, `gpu: false` (aucune VRAM demandée à la RTX), `elastic: true`
 (démarré à la 1re image, relancé s'il est mort, arrêté après 10 min), `env` GGML_VK_MAX_NODES_PER_SUBMIT=1,
 GGML_VK_FA_SCALAR=0,32,0,0,0, GGML_VK_AMD_MM_L=1 (défauts du programme, écrits pour être visibles).
 Vérifié avec la classe `Vision` de serve/server.py hors service : démarrage, 2 images à 1024 (8,6 s), cache, relance après mort, arrêt (config d'avant l'optimisation ; protocole inchangé, la nouvelle passe le banc).

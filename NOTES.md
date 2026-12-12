@@ -17,7 +17,7 @@ Status on 11/12/2026 (evening): **works, equivalent, ~2.1–2.3× faster than th
   computed by the engine from nx, ny (`GENI` line).
 - A picture above budget + 1/8 is refused (`ERR the picture became ...`).
 
-## strata-vision-vk (src/strata_vision_vk.cpp)
+## strata-vision-radeon-igpu (src/strata_vision_radeon_igpu.cpp)
 
 - Pixel preprocessing = Strata's (strata_prep/, copied from strata-0228: stb_image, smart_resize, exact Pillow bicubic,
   centred padding); mtmd receives the picture already at its size (its own rescale is then a copy; checked through the token count).
@@ -164,7 +164,7 @@ Exact cause not established (a starved Xorg compute job?), so the risk is reduce
 ## Wiring into production (prepared, NOT applied)
 
 `python3 prod/appliquer.py` (preview) then `--ecrire [--budget 1024]` and a restart of the Strata service
-at a quiet moment. Vision section: exe strata-vision-vk (linked to build-llama-vk-patch), F16 mmproj with FFN 4352, `gpu: false` (no VRAM asked of the RTX), `elastic: true`
+at a quiet moment. Vision section: exe strata-vision-radeon-igpu (linked to build-llama-vk-patch), F16 mmproj with FFN 4352, `gpu: false` (no VRAM asked of the RTX), `elastic: true`
 (started at the first picture, restarted if dead, stopped after 10 min), `env` GGML_VK_MAX_NODES_PER_SUBMIT=1,
 GGML_VK_FA_SCALAR=0,32,0,0,0, GGML_VK_AMD_MM_L=1 (the program's defaults, written so they are visible).
 Checked with the `Vision` class of serve/server.py outside the service: startup, 2 pictures at 1024 (8.6 s), cache, restart after death, stop (config from before the optimisation; protocol unchanged, the new one passes the bench).
