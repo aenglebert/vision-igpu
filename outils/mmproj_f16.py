@@ -42,7 +42,7 @@ def main(src, dst):
     w.write_kv_data_to_file()
     w.write_tensors_to_file()
     w.close()
-    print(f"{n} tenseurs BF16 -> F16, écrit {dst}")
+    print(f"{n} BF16 tensors -> F16, wrote {dst}")
 
 
 if __name__ == "__main__":

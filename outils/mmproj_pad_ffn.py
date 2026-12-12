@@ -64,7 +64,7 @@ def main():
     w.write_kv_data_to_file()
     w.write_tensors_to_file()
     w.close()
-    print(f"FFN {ff} -> {ffp} : {n} tenseurs complétés, écrit {a.dst}")
+    print(f"FFN {ff} -> {ffp}: {n} tensors padded, wrote {a.dst}")
 
 
 if __name__ == "__main__":
