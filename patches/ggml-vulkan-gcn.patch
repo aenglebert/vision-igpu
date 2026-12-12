@@ -1,0 +1,39 @@
+diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+index c5cf921..4d4b0e0 100644
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -1352,6 +1352,25 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
+         }
+     }
+ 
++    // vision-igpu (copie locale) : GGML_VK_FA_SCALAR="Br,Bc,row_split,wg,d_split,staging" (0 = garder ; staging 1/2 = non/oui) pour les lots de plus de 64 lignes
++    static const char * fa_over = getenv("GGML_VK_FA_SCALAR");
++    if (fa_over && n_rows > 64) {
++        unsigned br = 0, bc = 0, rs = 0, wg = 0, ds = 0, st = 0;
++        sscanf(fa_over, "%u,%u,%u,%u,%u,%u", &br, &bc, &rs, &wg, &ds, &st);
++        vk_fa_tuning_params t = result;
++        if (br) t.block_rows = br;
++        if (bc) t.block_cols = bc;
++        if (rs) t.row_split = rs;
++        if (wg) t.workgroup_size = wg;
++        if (ds) t.d_split = ds;
++        if (st) t.shmem_staging = st - 1;
++        if (ggml_vk_flash_attn_scalar_shmem_support(device, t, hsk, hsv, f32acc, k_type, v_type)) {
++            result = t;
++        } else {
++            fprintf(stderr, "GGML_VK_FA_SCALAR=%s refusé (mémoire partagée)\n", fa_over);
++        }
++    }
++
+     return result;
+ }
+ 
+@@ -5813,7 +5832,7 @@ vk_device ggml_vk_get_device(size_t idx) {
+             switch (device->vendor_id) {
+ #ifndef GGML_VULKAN_RUN_TESTS
+             case VK_VENDOR_ID_AMD:
+-                device->mul_mat_l[i]    = device->coopmat_support && ggml_vk_amd_large_tile_supported(device);
++                device->mul_mat_l[i]    = (device->coopmat_support && ggml_vk_amd_large_tile_supported(device)) || getenv("GGML_VK_AMD_MM_L") != nullptr;
+                 device->mul_mat_m[i]    = true;
+                 device->mul_mat_s[i]    = true;
+                 device->mul_mat_id_l[i] = false;

@@ -1,0 +1,194 @@
+{"lecteur": "cpu8", "budget": 300, "image": "_", "charge_s": 0.69, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 975, "hwm_mib": 977}
+{"lecteur": "cpu8", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 2604.0, "ms_premier": 2429.0}
+{"lecteur": "cpu8", "budget": 300, "image": "02_damier", "n": 294, "nx": 14, "ny": 21, "ms": 2510.0, "ms_premier": 2518.0}
+{"lecteur": "cpu8", "budget": 300, "image": "03_bruit", "n": 300, "nx": 20, "ny": 15, "ms": 2575.0, "ms_premier": 2442.0}
+{"lecteur": "cpu8", "budget": 300, "image": "04_formes", "n": 276, "nx": 23, "ny": 12, "ms": 2262.0, "ms_premier": 2306.0}
+{"lecteur": "cpu8", "budget": 300, "image": "05_texte", "n": 294, "nx": 21, "ny": 14, "ms": 2426.0, "ms_premier": 2492.0}
+{"lecteur": "cpu8", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 2274.0, "ms_premier": 2344.0}
+{"lecteur": "cpu8", "budget": 300, "image": "07_facture_b", "n": 280, "nx": 14, "ny": 20, "ms": 2331.0, "ms_premier": 2279.0}
+{"lecteur": "cpu8", "budget": 300, "image": "08_capture", "n": 276, "nx": 23, "ny": 12, "ms": 2260.0, "ms_premier": 2311.0}
+{"lecteur": "cpu8", "budget": 300, "image": "09_facture_scan", "n": 280, "nx": 14, "ny": 20, "ms": 2344.0, "ms_premier": 2506.0}
+{"lecteur": "cpu8", "budget": 300, "image": "10_petite", "n": 30, "nx": 6, "ny": 5, "ms": 197.0, "ms_premier": 200.0}
+{"lecteur": "cpu8", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 2214.0, "ms_premier": 2314.0}
+{"lecteur": "cpu8", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 2379.0, "ms_premier": 2456.0}
+{"lecteur": "vk", "budget": 300, "image": "_", "charge_s": 0.81, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 219, "hwm_mib": 234}
+{"lecteur": "vk", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 2991.0, "ms_premier": 3008.0}
+{"lecteur": "vk", "budget": 300, "image": "02_damier", "n": 294, "nx": 14, "ny": 21, "ms": 2985.0, "ms_premier": 2969.0}
+{"lecteur": "vk", "budget": 300, "image": "03_bruit", "n": 300, "nx": 20, "ny": 15, "ms": 2985.0, "ms_premier": 2981.0}
+{"lecteur": "vk", "budget": 300, "image": "04_formes", "n": 276, "nx": 23, "ny": 12, "ms": 2818.0, "ms_premier": 2808.0}
+{"lecteur": "vk", "budget": 300, "image": "05_texte", "n": 294, "nx": 21, "ny": 14, "ms": 2979.0, "ms_premier": 2970.0}
+{"lecteur": "vk", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 2825.0, "ms_premier": 2819.0}
+{"lecteur": "vk", "budget": 300, "image": "07_facture_b", "n": 280, "nx": 14, "ny": 20, "ms": 2819.0, "ms_premier": 2814.0}
+{"lecteur": "vk", "budget": 300, "image": "08_capture", "n": 276, "nx": 23, "ny": 12, "ms": 2819.0, "ms_premier": 2809.0}
+{"lecteur": "vk", "budget": 300, "image": "09_facture_scan", "n": 280, "nx": 14, "ny": 20, "ms": 2830.0, "ms_premier": 2826.0}
+{"lecteur": "vk", "budget": 300, "image": "10_petite", "n": 30, "nx": 6, "ny": 5, "ms": 319.0, "ms_premier": 322.0}
+{"lecteur": "vk", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 2676.0, "ms_premier": 2668.0}
+{"lecteur": "vk", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 2928.0, "ms_premier": 2920.0}
+{"lecteur": "vk16", "budget": 300, "image": "_", "charge_s": 1.62, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 176, "hwm_mib": 234}
+{"lecteur": "vk16", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 1828.0, "ms_premier": 1828.0}
+{"lecteur": "vk16", "budget": 300, "image": "02_damier", "n": 294, "nx": 14, "ny": 21, "ms": 1708.0, "ms_premier": 1702.0}
+{"lecteur": "vk16", "budget": 300, "image": "03_bruit", "n": 300, "nx": 20, "ny": 15, "ms": 1715.0, "ms_premier": 1719.0}
+{"lecteur": "vk16", "budget": 300, "image": "04_formes", "n": 276, "nx": 23, "ny": 12, "ms": 1734.0, "ms_premier": 1734.0}
+{"lecteur": "vk16", "budget": 300, "image": "05_texte", "n": 294, "nx": 21, "ny": 14, "ms": 1700.0, "ms_premier": 1705.0}
+{"lecteur": "vk16", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1797.0, "ms_premier": 1797.0}
+{"lecteur": "vk16", "budget": 300, "image": "07_facture_b", "n": 280, "nx": 14, "ny": 20, "ms": 1621.0, "ms_premier": 1614.0}
+{"lecteur": "vk16", "budget": 300, "image": "08_capture", "n": 276, "nx": 23, "ny": 12, "ms": 1734.0, "ms_premier": 1734.0}
+{"lecteur": "vk16", "budget": 300, "image": "09_facture_scan", "n": 280, "nx": 14, "ny": 20, "ms": 1638.0, "ms_premier": 1635.0}
+{"lecteur": "vk16", "budget": 300, "image": "10_petite", "n": 30, "nx": 6, "ny": 5, "ms": 194.0, "ms_premier": 198.0}
+{"lecteur": "vk16", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 1664.0, "ms_premier": 1664.0}
+{"lecteur": "vk16", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 1986.0, "ms_premier": 1986.0}
+{"lecteur": "ggmlcpu8", "budget": 300, "image": "_", "charge_s": 0.68, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 1059, "hwm_mib": 1108}
+{"lecteur": "vk16-nofa", "budget": 300, "image": "_", "charge_s": 0.81, "gtt_mib": 1413, "vram_mib": 2, "rss_mib": 171, "hwm_mib": 234}
+{"lecteur": "ggmlcpu8", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 3122.0, "ms_premier": 3122.0}
+{"lecteur": "ggmlcpu8", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 2998.0, "ms_premier": 2998.0}
+{"lecteur": "ggmlcpu8", "budget": 300, "image": "09_facture_scan", "n": 280, "nx": 14, "ny": 20, "ms": 2908.0, "ms_premier": 2908.0}
+{"lecteur": "ggmlcpu8", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 2785.0, "ms_premier": 2785.0}
+{"lecteur": "ggmlcpu8", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 2947.0, "ms_premier": 2947.0}
+{"lecteur": "ggmlcpu8", "budget": 300, "image": "03_bruit", "n": 300, "nx": 20, "ny": 15, "ms": 3167.0, "ms_premier": 3167.0}
+{"lecteur": "vk16-nofa", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 1559.0, "ms_premier": 1559.0}
+{"lecteur": "vk16-nofa", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1442.0, "ms_premier": 1442.0}
+{"lecteur": "vk16-nofa", "budget": 300, "image": "09_facture_scan", "n": 280, "nx": 14, "ny": 20, "ms": 1444.0, "ms_premier": 1444.0}
+{"lecteur": "vk16-nofa", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 1352.0, "ms_premier": 1352.0}
+{"lecteur": "vk16-nofa", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 1536.0, "ms_premier": 1536.0}
+{"lecteur": "vk16-nofa", "budget": 300, "image": "03_bruit", "n": 300, "nx": 20, "ny": 15, "ms": 1542.0, "ms_premier": 1542.0}
+{"lecteur": "vk16-nof16", "budget": 300, "image": "_", "charge_s": 0.81, "gtt_mib": 1343, "vram_mib": 3, "rss_mib": 181, "hwm_mib": 232}
+{"lecteur": "vk16-nof16", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 3452.0, "ms_premier": 3452.0}
+{"lecteur": "vk16-nof16", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 3307.0, "ms_premier": 3307.0}
+{"lecteur": "vk16-nof16", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 3213.0, "ms_premier": 3213.0}
+{"lecteur": "vk-nof16", "budget": 300, "image": "_", "charge_s": 0.83, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 178, "hwm_mib": 231}
+{"lecteur": "vk-nof16", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 3249.0, "ms_premier": 3249.0}
+{"lecteur": "vk-nof16", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 3097.0, "ms_premier": 3097.0}
+{"lecteur": "vk-nof16", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 2991.0, "ms_premier": 2991.0}
+{"lecteur": "vk16-mm", "budget": 300, "image": "_", "charge_s": 0.71, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 173, "hwm_mib": 234}
+{"lecteur": "vk16-mm", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 1769.0, "ms_premier": 1769.0}
+{"lecteur": "vk16-mm", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 1734.0, "ms_premier": 1734.0}
+{"lecteur": "vk16-mm", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1642.0, "ms_premier": 1642.0}
+{"lecteur": "vk16-tout", "budget": 300, "image": "_", "charge_s": 0.93, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 171, "hwm_mib": 234}
+{"lecteur": "vk16-tout", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 1742.0, "ms_premier": 1742.0}
+{"lecteur": "vk16-tout", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 1725.0, "ms_premier": 1725.0}
+{"lecteur": "vk16-tout", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1620.0, "ms_premier": 1620.0}
+{"lecteur": "vk16", "budget": 1024, "image": "_", "charge_s": 1.59, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 230, "hwm_mib": 244}
+{"lecteur": "vk16", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 9217.0, "ms_premier": 9217.0}
+{"lecteur": "vk16", "budget": 1024, "image": "08_capture", "n": 1008, "nx": 42, "ny": 24, "ms": 9574.0, "ms_premier": 9574.0}
+{"lecteur": "vk16", "budget": 1024, "image": "12_facture_300dpi", "n": 988, "nx": 26, "ny": 38, "ms": 9142.0, "ms_premier": 9142.0}
+{"lecteur": "vk16", "budget": 1024, "image": "04_formes", "n": 1008, "nx": 42, "ny": 24, "ms": 8594.0, "ms_premier": 8594.0}
+{"lecteur": "vk16", "budget": 1024, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 5800.0, "ms_premier": 5800.0}
+{"lecteur": "vk16", "budget": 1024, "image": "11_panorama", "n": 994, "nx": 71, "ny": 14, "ms": 8985.0, "ms_premier": 8985.0}
+{"lecteur": "cpu8", "budget": 1024, "image": "_", "charge_s": 0.69, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 1001, "hwm_mib": 1152}
+{"lecteur": "cpu8", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 17558.0, "ms_premier": 17558.0}
+{"lecteur": "cpu8", "budget": 1024, "image": "08_capture", "n": 1008, "nx": 42, "ny": 24, "ms": 17039.0, "ms_premier": 17039.0}
+{"lecteur": "cpu8", "budget": 1024, "image": "12_facture_300dpi", "n": 988, "nx": 26, "ny": 38, "ms": 16434.0, "ms_premier": 16434.0}
+{"lecteur": "cpu8", "budget": 1024, "image": "04_formes", "n": 1008, "nx": 42, "ny": 24, "ms": 16413.0, "ms_premier": 16413.0}
+{"lecteur": "cpu8", "budget": 1024, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 10463.0, "ms_premier": 10463.0}
+{"lecteur": "cpu8", "budget": 1024, "image": "11_panorama", "n": 994, "nx": 71, "ny": 14, "ms": 15527.0, "ms_premier": 15527.0}
+{"lecteur": "vk16", "budget": 1600, "image": "_", "charge_s": 1.06, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 256, "hwm_mib": 280}
+{"lecteur": "vk16", "budget": 1600, "image": "06_facture_a", "n": 1551, "nx": 33, "ny": 47, "ms": 18242.0, "ms_premier": 18242.0}
+{"lecteur": "vk16", "budget": 1600, "image": "08_capture", "n": 1590, "nx": 53, "ny": 30, "ms": 18600.0, "ms_premier": 18600.0}
+{"lecteur": "cpu8", "budget": 1600, "image": "_", "charge_s": 0.8, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 1068, "hwm_mib": 1249}
+{"lecteur": "cpu8", "budget": 1600, "image": "06_facture_a", "n": 1551, "nx": 33, "ny": 47, "ms": 35632.0, "ms_premier": 35632.0}
+{"lecteur": "cpu8", "budget": 1600, "image": "08_capture", "n": 1590, "nx": 53, "ny": 30, "ms": 38365.0, "ms_premier": 38365.0}
+{"lecteur": "cpu8", "budget": 1600, "image": "12_facture_300dpi", "n": 1551, "nx": 33, "ny": 47, "ms": 34532.0, "ms_premier": 34532.0}
+{"lecteur": "cpu8", "budget": 1600, "image": "04_formes", "n": 1400, "nx": 50, "ny": 28, "ms": 31004.0, "ms_premier": 31004.0}
+{"lecteur": "cpu8", "budget": 1600, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 12666.0, "ms_premier": 12666.0}
+{"lecteur": "cpu8", "budget": 1600, "image": "11_panorama", "n": 1513, "nx": 89, "ny": 17, "ms": 33009.0, "ms_premier": 33009.0}
+{"lecteur": "vk16-sub1", "budget": 1600, "image": "_", "charge_s": 0.88, "gtt_mib": 1341, "vram_mib": 2, "rss_mib": 261, "hwm_mib": 268}
+{"lecteur": "vk16-sub1", "budget": 1600, "image": "12_facture_300dpi", "n": 1551, "nx": 33, "ny": 47, "ms": 18913.0, "ms_premier": 18913.0}
+{"lecteur": "vk16-sub1", "budget": 1600, "image": "04_formes", "n": 1400, "nx": 50, "ny": 28, "ms": 18296.0, "ms_premier": 18296.0}
+{"lecteur": "vk16-sub1", "budget": 1600, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 6179.0, "ms_premier": 6179.0}
+{"lecteur": "vk16-sub1", "budget": 1600, "image": "11_panorama", "n": 1513, "nx": 89, "ny": 17, "ms": 20381.0, "ms_premier": 20381.0}
+{"lecteur": "vk16", "budget": 1600, "image": "12_facture_300dpi", "n": 1551, "nx": 33, "ny": 47, "ms": 17532.0, "ms_premier": 17532.0}
+{"lecteur": "vk16", "budget": 1600, "image": "04_formes", "n": 1400, "nx": 50, "ny": 28, "ms": 14828.0, "ms_premier": 14828.0}
+{"lecteur": "vk16", "budget": 1600, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 5694.0, "ms_premier": 5694.0}
+{"lecteur": "vk16", "budget": 1600, "image": "11_panorama", "n": 1513, "nx": 89, "ny": 17, "ms": 16854.0, "ms_premier": 16854.0}
+{"lecteur": "cpu16", "budget": 300, "image": "_", "charge_s": 0.88, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 914, "hwm_mib": 957}
+{"lecteur": "cpu16", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 3565.0, "ms_premier": 3565.0}
+{"lecteur": "cpu16", "budget": 300, "image": "08_capture", "n": 276, "nx": 23, "ny": 12, "ms": 3481.0, "ms_premier": 3481.0}
+{"lecteur": "cpu16", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 3242.0, "ms_premier": 3242.0}
+{"lecteur": "cpu16", "budget": 1024, "image": "_", "charge_s": 0.83, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 1013, "hwm_mib": 1139}
+{"lecteur": "cpu16", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 19924.0, "ms_premier": 19924.0}
+{"lecteur": "cpu16", "budget": 1024, "image": "08_capture", "n": 1008, "nx": 42, "ny": 24, "ms": 20224.0, "ms_premier": 20224.0}
+{"lecteur": "cpu16", "budget": 1024, "image": "11_panorama", "n": 994, "nx": 71, "ny": 14, "ms": 19641.0, "ms_premier": 19641.0}
+{"lecteur": "cpu16", "budget": 1600, "image": "_", "charge_s": 0.81, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 1069, "hwm_mib": 1229}
+{"lecteur": "cpu16", "budget": 1600, "image": "06_facture_a", "n": 1551, "nx": 33, "ny": 47, "ms": 33931.0, "ms_premier": 33931.0}
+{"lecteur": "cpu16", "budget": 1600, "image": "08_capture", "n": 1590, "nx": 53, "ny": 30, "ms": 36133.0, "ms_premier": 36133.0}
+{"lecteur": "cpu16", "budget": 1600, "image": "11_panorama", "n": 1513, "nx": 89, "ny": 17, "ms": 32294.0, "ms_premier": 32294.0}
+{"lecteur": "cpuref", "budget": 300, "image": "_", "charge_s": 1.03, "gtt_mib": 0, "vram_mib": 0, "rss_mib": 1722, "hwm_mib": 1795}
+{"lecteur": "cpuref", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 13063.0, "ms_premier": 13063.0}
+{"lecteur": "cpuref", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 11772.0, "ms_premier": 11772.0}
+{"lecteur": "cpuref", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 12875.0, "ms_premier": 12875.0}
+{"lecteur": "cpuref", "budget": 300, "image": "04_formes", "n": 276, "nx": 23, "ny": 12, "ms": 12471.0, "ms_premier": 12471.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "_", "charge_s": 0.77, "gtt_mib": 1347, "vram_mib": 3, "rss_mib": 213, "hwm_mib": 241}
+{"lecteur": "vk16opt", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 1589.0, "ms_premier": 1589.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "02_damier", "n": 294, "nx": 14, "ny": 21, "ms": 1555.0, "ms_premier": 1555.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "03_bruit", "n": 300, "nx": 20, "ny": 15, "ms": 1568.0, "ms_premier": 1568.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "04_formes", "n": 276, "nx": 23, "ny": 12, "ms": 1459.0, "ms_premier": 1459.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "05_texte", "n": 294, "nx": 21, "ny": 14, "ms": 1557.0, "ms_premier": 1557.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1462.0, "ms_premier": 1462.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "07_facture_b", "n": 280, "nx": 14, "ny": 20, "ms": 1442.0, "ms_premier": 1442.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "08_capture", "n": 276, "nx": 23, "ny": 12, "ms": 1461.0, "ms_premier": 1461.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "10_petite", "n": 30, "nx": 6, "ny": 5, "ms": 189.0, "ms_premier": 189.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 1439.0, "ms_premier": 1439.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "09_facture_scan", "n": 280, "nx": 14, "ny": 20, "ms": 1462.0, "ms_premier": 1462.0}
+{"lecteur": "vk16opt", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 1546.0, "ms_premier": 1546.0}
+{"lecteur": "vk16opt", "budget": 1024, "image": "_", "charge_s": 0.77, "gtt_mib": 1351, "vram_mib": 3, "rss_mib": 256, "hwm_mib": 258}
+{"lecteur": "vk16opt", "budget": 1024, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 5067.0, "ms_premier": 5067.0}
+{"lecteur": "vk16opt", "budget": 1024, "image": "04_formes", "n": 1008, "nx": 42, "ny": 24, "ms": 7643.0, "ms_premier": 7643.0}
+{"lecteur": "vk16opt", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7703.0, "ms_premier": 7703.0}
+{"lecteur": "vk16opt", "budget": 1024, "image": "08_capture", "n": 1008, "nx": 42, "ny": 24, "ms": 7885.0, "ms_premier": 7885.0}
+{"lecteur": "vk16opt", "budget": 1024, "image": "11_panorama", "n": 994, "nx": 71, "ny": 14, "ms": 7928.0, "ms_premier": 7928.0}
+{"lecteur": "vk16opt", "budget": 1024, "image": "12_facture_300dpi", "n": 988, "nx": 26, "ny": 38, "ms": 7853.0, "ms_premier": 7853.0}
+{"lecteur": "vk16opt", "budget": 1600, "image": "_", "charge_s": 0.77, "gtt_mib": 1347, "vram_mib": 3, "rss_mib": 290, "hwm_mib": 290}
+{"lecteur": "vk16opt", "budget": 1600, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 5014.0, "ms_premier": 5014.0}
+{"lecteur": "vk16opt", "budget": 1600, "image": "04_formes", "n": 1400, "nx": 50, "ny": 28, "ms": 12688.0, "ms_premier": 12688.0}
+{"lecteur": "vk16opt", "budget": 1600, "image": "06_facture_a", "n": 1551, "nx": 33, "ny": 47, "ms": 15426.0, "ms_premier": 15426.0}
+{"lecteur": "vk16opt", "budget": 1600, "image": "08_capture", "n": 1590, "nx": 53, "ny": 30, "ms": 15951.0, "ms_premier": 15951.0}
+{"lecteur": "vk16opt", "budget": 1600, "image": "11_panorama", "n": 1513, "nx": 89, "ny": 17, "ms": 14716.0, "ms_premier": 14716.0}
+{"lecteur": "vk16opt", "budget": 1600, "image": "12_facture_300dpi", "n": 1551, "nx": 33, "ny": 47, "ms": 15499.0, "ms_premier": 15499.0}
+{"lecteur": "vk16opt-fa16", "budget": 1024, "image": "_", "charge_s": 0.88, "gtt_mib": 1347, "vram_mib": 3, "rss_mib": 262, "hwm_mib": 264}
+{"lecteur": "vk16opt-fa16", "budget": 1024, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 4977.0, "ms_premier": 4977.0}
+{"lecteur": "vk16opt-fa16", "budget": 1024, "image": "04_formes", "n": 1008, "nx": 42, "ny": 24, "ms": 7502.0, "ms_premier": 7502.0}
+{"lecteur": "vk16opt-fa16", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7343.0, "ms_premier": 7343.0}
+{"lecteur": "vk16opt-fa16", "budget": 1024, "image": "08_capture", "n": 1008, "nx": 42, "ny": 24, "ms": 7473.0, "ms_premier": 7473.0}
+{"lecteur": "vk16opt-fa16", "budget": 1024, "image": "11_panorama", "n": 994, "nx": 71, "ny": 14, "ms": 7426.0, "ms_premier": 7426.0}
+{"lecteur": "vk16opt-fa16", "budget": 1024, "image": "12_facture_300dpi", "n": 988, "nx": 26, "ny": 38, "ms": 7480.0, "ms_premier": 7480.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "_", "charge_s": 0.78, "gtt_mib": 1341, "vram_mib": 3, "rss_mib": 199, "hwm_mib": 234}
+{"lecteur": "vk16-base", "budget": 300, "image": "01_degrade", "n": 300, "nx": 20, "ny": 15, "ms": 1727.0, "ms_premier": 1727.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "02_damier", "n": 294, "nx": 14, "ny": 21, "ms": 1683.0, "ms_premier": 1683.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "03_bruit", "n": 300, "nx": 20, "ny": 15, "ms": 1710.0, "ms_premier": 1710.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "04_formes", "n": 276, "nx": 23, "ny": 12, "ms": 1584.0, "ms_premier": 1584.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "05_texte", "n": 294, "nx": 21, "ny": 14, "ms": 1684.0, "ms_premier": 1684.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1605.0, "ms_premier": 1605.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "07_facture_b", "n": 280, "nx": 14, "ny": 20, "ms": 1595.0, "ms_premier": 1595.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "08_capture", "n": 276, "nx": 23, "ny": 12, "ms": 1598.0, "ms_premier": 1598.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "10_petite", "n": 30, "nx": 6, "ny": 5, "ms": 199.0, "ms_premier": 199.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "11_panorama", "n": 266, "nx": 38, "ny": 7, "ms": 1511.0, "ms_premier": 1511.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "09_facture_scan", "n": 280, "nx": 14, "ny": 20, "ms": 1635.0, "ms_premier": 1635.0}
+{"lecteur": "vk16-base", "budget": 300, "image": "12_facture_300dpi", "n": 280, "nx": 14, "ny": 20, "ms": 1713.0, "ms_premier": 1713.0}
+{"lecteur": "vk16-base", "budget": 1024, "image": "_", "charge_s": 0.79, "gtt_mib": 1341, "vram_mib": 3, "rss_mib": 252, "hwm_mib": 259}
+{"lecteur": "vk16-base", "budget": 1024, "image": "01_degrade", "n": 768, "nx": 32, "ny": 24, "ms": 5632.0, "ms_premier": 5632.0}
+{"lecteur": "vk16-base", "budget": 1024, "image": "04_formes", "n": 1008, "nx": 42, "ny": 24, "ms": 8340.0, "ms_premier": 8340.0}
+{"lecteur": "vk16-base", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 8340.0, "ms_premier": 8340.0}
+{"lecteur": "vk16-base", "budget": 1024, "image": "08_capture", "n": 1008, "nx": 42, "ny": 24, "ms": 8309.0, "ms_premier": 8309.0}
+{"lecteur": "vk16-base", "budget": 1024, "image": "11_panorama", "n": 994, "nx": 71, "ny": 14, "ms": 8418.0, "ms_premier": 8418.0}
+{"lecteur": "vk16-base", "budget": 1024, "image": "12_facture_300dpi", "n": 988, "nx": 26, "ny": 38, "ms": 8465.0, "ms_premier": 8465.0}
+{"lecteur": "essai-depart", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 8584, "cos_moy": 0.999993, "ecart_rel": 0.00338, "note": "config du 11/12 (lib d'origine, mmproj F16, sub1), profil GGML_VK_PERF_LOGGER", "date": "2026-12-11"}
+{"lecteur": "essai-ffn4352", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 8024, "cos_moy": 0.999993, "ecart_rel": 0.00338, "note": "mmproj FFN complétées 4304->4352 : ffn_down 1619->1026 ms, sortie identique bit à bit", "date": "2026-12-11"}
+{"lecteur": "essai-nofa", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 9962, "cos_moy": 0.999998, "ecart_rel": 0.00145, "note": "sans flash attention (+ ffn4352) : KQ/KQV F32 ~420 GFLOPS + SOFT_MAX 1,3 s -> plus lent", "date": "2026-12-11"}
+{"lecteur": "essai-acc16-k1152", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 8765, "cos_moy": 0.999261, "ecart_rel": 0.03385, "note": "accumulateur F16 pour qkv/out/up (k=1152) : équivalence perdue (pendant une compilation, temps bruité)", "date": "2026-12-11"}
+{"lecteur": "essai-q8", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 8561, "cos_moy": 0.999735, "ecart_rel": 0.01863, "note": "mmproj Q8_0 : pas plus rapide (~1 020 GFLOPS), équivalence perdue", "date": "2026-12-11"}
+{"lecteur": "essai-fa-br16", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 8074, "cos_moy": 0.999993, "ecart_rel": 0.00338, "note": "FA Br=16 (lib locale) : FA 4,09 s vs 4,01", "date": "2026-12-11"}
+{"lecteur": "essai-fa-br32", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 8799, "cos_moy": 0.999993, "ecart_rel": 0.00338, "note": "FA Br=32 : FA 4,84 s", "date": "2026-12-11"}
+{"lecteur": "essai-fa-bc32", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7771, "cos_moy": 0.999994, "ecart_rel": 0.00324, "note": "FA Bc=32 : FA 3,77 s (retenu)", "date": "2026-12-11"}
+{"lecteur": "essai-fa-br16bc128", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7700, "cos_moy": 0.999994, "ecart_rel": 0.00327, "note": "FA Br=16 Bc=128 : FA 3,70 s (dans le bruit de Bc=32)", "date": "2026-12-11"}
+{"lecteur": "essai-fa-staging", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7783, "cos_moy": 0.999994, "ecart_rel": 0.00324, "note": "FA Br16 Bc32 + K en mémoire partagée : 3,78 s, rien", "date": "2026-12-11"}
+{"lecteur": "essai-mm-l", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7733, "cos_moy": 0.999994, "ecart_rel": 0.00324, "note": "tuiles 128x128 sur GCN (+ Bc32) : produits 1,07-1,14 TFLOPS au lieu de 1,08-1,09", "date": "2026-12-11"}
+{"lecteur": "essai-fa16", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7474, "cos_moy": 0.999966, "ecart_rel": 0.00724, "note": "attention en accumulateur F16 (--prec fa16) : FA 3,50 s ; erreur x2 sur cette image", "date": "2026-12-11"}
+{"lecteur": "essai-host-mem", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7572, "cos_moy": null, "ecart_rel": null, "note": "GGML_VK_PREFER_HOST_MEMORY (sans journal de perf., réf. 7 597) : rien", "date": "2026-12-11"}
+{"lecteur": "essai-sans-fusion", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7626, "cos_moy": null, "ecart_rel": null, "note": "GGML_VK_DISABLE_FUSION : rien (aucune fusion dans ce graphe)", "date": "2026-12-11"}
+{"lecteur": "essai-stream-k", "budget": 1024, "image": "06_facture_a", "n": 988, "nx": 26, "ny": 38, "ms": 7607, "cos_moy": 0.999994, "ecart_rel": 0.00324, "note": "GGML_VK_FORCE/DISABLE_STREAM_K : 7 607 / 7 602, rien", "date": "2026-12-11"}
+{"lecteur": "ab-depart", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1578, "note": "A/B alterné même session (tour seule, sans journal de perf.) ; 1024 = moyenne de 2", "date": "2026-12-11"}
+{"lecteur": "ab-opt", "budget": 300, "image": "06_facture_a", "n": 280, "nx": 14, "ny": 20, "ms": 1414, "note": "A/B alterné même session (tour seule, sans journal de perf.) ; 1024 = moyenne de 2", "date": "2026-12-11"}
+{"lecteur": "ab-depart", "budget": 1024, "image": "12_facture_300dpi", "n": 988, "nx": 26, "ny": 38, "ms": 8320, "note": "A/B alterné même session (tour seule, sans journal de perf.) ; 1024 = moyenne de 2", "date": "2026-12-11"}
+{"lecteur": "ab-opt", "budget": 1024, "image": "12_facture_300dpi", "n": 988, "nx": 26, "ny": 38, "ms": 7544, "note": "A/B alterné même session (tour seule, sans journal de perf.) ; 1024 = moyenne de 2", "date": "2026-12-11"}
+{"lecteur": "ab-depart", "budget": 1600, "image": "06_facture_a", "n": 1551, "nx": 33, "ny": 47, "ms": 16572, "note": "A/B alterné même session (tour seule, sans journal de perf.) ; 1024 = moyenne de 2", "date": "2026-12-11"}
+{"lecteur": "ab-opt", "budget": 1600, "image": "06_facture_a", "n": 1551, "nx": 33, "ny": 47, "ms": 15180, "note": "A/B alterné même session (tour seule, sans journal de perf.) ; 1024 = moyenne de 2", "date": "2026-12-11"}

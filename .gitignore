@@ -1,0 +1,10 @@
+build/
+build-llama-vulkan/
+deps/
+modeles/
+out/
+images/
+*.log
+__pycache__/
+build-llama-vk-patch/
+local.env
