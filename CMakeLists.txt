@@ -1,19 +1,48 @@
-# strata-vision-vk : le lecteur d'images de Strata sur l'iGPU AMD (llama.cpp/mtmd + ggml Vulkan)
-#   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_SRC=<arbre llama.cpp> -DLLAMA_BUILD=<build Vulkan de cet arbre>
+# strata-vision-vk: Strata's image encoder on an AMD iGPU (llama.cpp mtmd + ggml Vulkan). See README.md.
+#
+# Default: llama.cpp (patched, see patches/) is built from source as part of this project, as static libraries:
+#   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release [-DLLAMA_SRC=<llama.cpp tree>]
+# Alternative: link an existing *shared* Vulkan build of the same llama.cpp tree:
+#   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_SRC=<tree> -DLLAMA_BUILD=<its build dir>
 cmake_minimum_required(VERSION 3.21)
-project(strata_vision_vk CXX)
+project(strata_vision_vk CXX C)
 set(CMAKE_CXX_STANDARD 17)
-# copie locale de llama.cpp src-latest 65c9b15 + patches/ggml-vulkan-gcn.patch (le dépôt llama.cpp n'est jamais modifié)
-set(LLAMA_SRC "${CMAKE_CURRENT_SOURCE_DIR}/deps/llama-src" CACHE PATH "sources llama.cpp")
-set(LLAMA_BUILD "${CMAKE_CURRENT_SOURCE_DIR}/build-llama-vk-patch" CACHE PATH "build Vulkan (bibliothèques partagées)")
+
+set(LLAMA_SRC "${CMAKE_CURRENT_SOURCE_DIR}/deps/llama.cpp" CACHE PATH "llama.cpp source tree (pinned commit + patches/ggml-vulkan-gcn.patch)")
+set(LLAMA_BUILD "" CACHE PATH "optional: an existing shared-library Vulkan build of LLAMA_SRC (empty = build llama.cpp here, static)")
 
 add_library(strata_prep STATIC strata_prep/gguf_lite.cpp strata_prep/vit_geometry.cpp strata_prep/image_prep.cpp strata_prep/image_resize.cpp)
 target_include_directories(strata_prep PUBLIC strata_prep)
-# comme Strata : pas de contraction flottante dans le redimensionnement (arrondis exacts Pillow)
+# as in Strata: no floating-point contraction in the resize (exact Pillow rounding)
 set_source_files_properties(strata_prep/image_resize.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
 
 add_executable(strata-vision-vk src/strata_vision_vk.cpp)
-target_include_directories(strata-vision-vk PRIVATE ${LLAMA_SRC}/include ${LLAMA_SRC}/ggml/include ${LLAMA_SRC}/tools/mtmd)
-target_link_directories(strata-vision-vk PRIVATE ${LLAMA_BUILD}/bin)
-target_link_libraries(strata-vision-vk PRIVATE strata_prep mtmd llama ggml ggml-base)
-set_target_properties(strata-vision-vk PROPERTIES BUILD_RPATH "${LLAMA_BUILD}/bin" INSTALL_RPATH "${LLAMA_BUILD}/bin")
+
+if (LLAMA_BUILD)
+    target_include_directories(strata-vision-vk PRIVATE ${LLAMA_SRC}/include ${LLAMA_SRC}/ggml/include ${LLAMA_SRC}/tools/mtmd)
+    target_link_directories(strata-vision-vk PRIVATE ${LLAMA_BUILD}/bin)
+    target_link_libraries(strata-vision-vk PRIVATE strata_prep mtmd llama ggml ggml-base)
+    set_target_properties(strata-vision-vk PROPERTIES BUILD_RPATH "${LLAMA_BUILD}/bin" INSTALL_RPATH "${LLAMA_BUILD}/bin")
+else()
+    if (NOT EXISTS "${LLAMA_SRC}/CMakeLists.txt")
+        message(FATAL_ERROR "llama.cpp not found in ${LLAMA_SRC}: fetch it first (README.md, \"Build from source\") or pass -DLLAMA_SRC=<tree>")
+    endif()
+    # only what the encoder needs: libllama (vocabulary), libmtmd, ggml with the Vulkan backend, all static
+    set(BUILD_SHARED_LIBS OFF)
+    set(GGML_VULKAN ON)
+    set(GGML_OPENMP OFF)          # no libgomp dependency; the CPU backend is not on the hot path
+    set(GGML_BACKEND_DL OFF)
+    set(LLAMA_BUILD_COMMON OFF)
+    set(LLAMA_BUILD_TOOLS OFF)
+    set(LLAMA_BUILD_TESTS OFF)
+    set(LLAMA_BUILD_EXAMPLES OFF)
+    set(LLAMA_BUILD_SERVER OFF)
+    set(LLAMA_BUILD_APP OFF)
+    set(LLAMA_BUILD_MTMD ON)
+    set(LLAMA_OPENSSL OFF)
+    set(MTMD_VIDEO OFF CACHE BOOL "" FORCE)
+    add_subdirectory(${LLAMA_SRC} llama.cpp EXCLUDE_FROM_ALL)
+    target_link_libraries(strata-vision-vk PRIVATE strata_prep mtmd llama ggml)
+endif()
+
+install(TARGETS strata-vision-vk RUNTIME DESTINATION bin)

@@ -2,7 +2,9 @@
 //
 //   strata-vision-vk --mmproj <mmproj.gguf> --model <modèle texte .gguf> [--threads N] [--max-tokens N] [--min-tokens N]
 //                    [--vk-device N | --cpu] [--flash-attn auto|on|off] [--prec defaut|mm|tout]  (défaut : tout = accumulateurs F32)
-//   (--gpu, --tower et --flash-attn de strata-vision sont acceptés : server.py peut les passer)
+//                    [--no-warmup] [--quiet]
+//   strata-vision-vk --list-devices      (liste les GPU Vulkan vus ; code 0 si un iGPU est utilisable)
+//   (--gpu, --tower, --flash-attn et --no-warmup de strata-vision sont acceptés : server.py peut les passer)
 //
 // Protocole (identique à tools/vision/own/own_reader.h de Strata) :
 //   au démarrage « READY <n_embd> mtmd-vk » (ou « ERR ... ») ; puis par ligne « ENC <image> <sortie> » -> « OK <n> <nx> <ny> <ms> » ou « ERR ... » ;
@@ -79,12 +81,12 @@ int main(int argc, char** argv) {
     const auto load_t0 = clock::now();
     std::string mmproj, model;
     int threads = 8, max_tokens = 0, min_tokens = 0, vk_device = -1;
-    bool cpu = false;
+    bool cpu = false, warmup = true, list_only = false;
     std::string fa = "auto";
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         auto next = [&]() -> std::string {
-            if (i + 1 >= argc) { std::fprintf(stderr, "%s attend une valeur\n", a.c_str()); std::exit(2); }
+            if (i + 1 >= argc) { std::fprintf(stderr, "%s needs a value\n", a.c_str()); std::exit(2); }
             return argv[++i];
         };
         if (a == "--mmproj") mmproj = next();
@@ -100,17 +102,28 @@ int main(int argc, char** argv) {
         else if (a == "--gpu") {}
         else if (a == "--tower") next();
         else if (a == "--quiet") quiet_logs = true;
+        else if (a == "--no-warmup") warmup = false;
+        else if (a == "--list-devices") list_only = true;
         else if (a == "--version") { std::printf("strata-vision-vk\n"); return 0; }
-        else { std::fprintf(stderr, "argument inconnu %s\n", a.c_str()); return 2; }
+        else { std::fprintf(stderr, "unknown argument %s\n", a.c_str()); return 2; }
     }
-    if (mmproj.empty() || model.empty()) {
-        std::fprintf(stderr, "usage : strata-vision-vk --mmproj <mmproj.gguf> --model <modèle texte .gguf> [--threads N] [--max-tokens N] [--vk-device N | --cpu]\n");
+    if (!list_only && (mmproj.empty() || model.empty())) {
+        std::fprintf(stderr, "usage: strata-vision-vk --mmproj <mmproj.gguf> --model <text model .gguf> [--threads N] [--max-tokens N] [--vk-device N | --cpu]\n"
+                             "       strata-vision-vk --list-devices\n");
         return 2;
     }
     // la RTX ne doit jamais être touchée : seul l'ICD RADV est chargé (sauf si l'appelant a déjà choisi ses pilotes)
+    // (nom du fichier ICD selon la distribution : radeon_icd.json sur Arch, radeon_icd.x86_64.json sur Debian/Ubuntu/Fedora)
     const char* icd = std::getenv("STRATA_VK_ICD");
-    if (!std::getenv("VK_DRIVER_FILES") && !std::getenv("VK_ICD_FILENAMES"))
-        setenv("VK_DRIVER_FILES", icd ? icd : "/usr/share/vulkan/icd.d/radeon_icd.json", 1);
+    if (!icd) {
+        for (const char* c : {"/usr/share/vulkan/icd.d/radeon_icd.json", "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
+                              "/etc/vulkan/icd.d/radeon_icd.json", "/etc/vulkan/icd.d/radeon_icd.x86_64.json"})
+            if (FILE* f = std::fopen(c, "r")) { std::fclose(f); icd = c; break; }
+        if (!icd) std::fprintf(stderr, "strata-vision-vk: RADV driver file (radeon_icd*.json) not found, letting the Vulkan loader choose; "
+                                       "only an integrated GPU will be accepted\n");
+    }
+    if (icd && !std::getenv("VK_DRIVER_FILES") && !std::getenv("VK_ICD_FILENAMES"))
+        setenv("VK_DRIVER_FILES", icd, 1);
     setenv("CUDA_VISIBLE_DEVICES", "-1", 1);
     // un nœud par soumission : l'iGPU porte aussi l'écran (Xorg) ; au budget 1600 une remise à zéro du GPU (amdgpu « ring comp_1.1.0 timeout »,
     // contexte Xorg) a eu lieu avec les soumissions par défaut, aucune avec 1 nœud par soumission (+8 % de temps)
@@ -127,22 +140,27 @@ int main(int argc, char** argv) {
     strata_vit::Gguf gg;
     strata_vit::VitGeometry geo;
     std::string err;
-    if (!gg.open(mmproj, err) || !strata_vit::vit_geometry_from_gguf(gg, geo, err))
+    if (!list_only && (!gg.open(mmproj, err) || !strata_vit::vit_geometry_from_gguf(gg, geo, err)))
         return fail("cannot load the vision encoder " + mmproj + " (" + err + ")", 1);
 
     // le périphérique : un iGPU Vulkan (jamais un GPU discret), ou le CPU de ggml (--cpu, pour comparer)
     ggml_backend_load_all();
     ggml_backend_dev_t dev = nullptr;
-    if (!cpu) {
+    if (!cpu || list_only) {
         int k = 0;
         for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
             ggml_backend_dev_t d = ggml_backend_dev_get(i);
             const auto t = ggml_backend_dev_type(d);
             if (t != GGML_BACKEND_DEVICE_TYPE_GPU && t != GGML_BACKEND_DEVICE_TYPE_IGPU) continue;
-            std::fprintf(stderr, "strata-vision-vk: périphérique %d : %s (%s)%s\n", k, ggml_backend_dev_name(d), ggml_backend_dev_description(d),
-                         t == GGML_BACKEND_DEVICE_TYPE_IGPU ? " iGPU" : " GPU discret");
+            std::fprintf(list_only ? stdout : stderr, "strata-vision-vk: device %d: %s (%s)%s\n", k, ggml_backend_dev_name(d), ggml_backend_dev_description(d),
+                         t == GGML_BACKEND_DEVICE_TYPE_IGPU ? " integrated GPU" : " discrete GPU");
             if ((vk_device < 0 && t == GGML_BACKEND_DEVICE_TYPE_IGPU && !dev) || vk_device == k) dev = d;
             ++k;
+        }
+        if (list_only) {
+            const bool ok = dev && !std::strstr(ggml_backend_dev_description(dev), "NVIDIA");
+            std::printf(ok ? "OK integrated GPU usable: %s\n" : "ERR no integrated GPU usable%s\n", ok ? ggml_backend_dev_description(dev) : "");
+            return ok ? 0 : 3;
         }
         if (!dev) return fail("no integrated GPU found for the picture reader (Vulkan)", 3);
         if (ggml_backend_dev_type(dev) != GGML_BACKEND_DEVICE_TYPE_IGPU || std::strstr(ggml_backend_dev_description(dev), "NVIDIA"))
@@ -162,7 +180,7 @@ int main(int argc, char** argv) {
     cp.print_timings = false;
     cp.n_threads = threads;
     cp.flash_attn_type = fa == "on" ? LLAMA_FLASH_ATTN_TYPE_ENABLED : fa == "off" ? LLAMA_FLASH_ATTN_TYPE_DISABLED : LLAMA_FLASH_ATTN_TYPE_AUTO;
-    cp.warmup = true;
+    cp.warmup = warmup;
     // les limites de mtmd ne doivent jamais retailler l'image préparée : minimum 1 jeton, maximum large (la limite est appliquée ci-dessous)
     cp.image_min_tokens = 1;
     cp.image_max_tokens = std::max(max_tokens > 0 ? max_tokens + max_tokens / 8 : geo.max_tokens, geo.max_tokens);
@@ -175,8 +193,8 @@ int main(int argc, char** argv) {
     if (!ctx) return fail("cannot load the vision encoder " + mmproj + " (mtmd)", 1);
     if (!mtmd_support_vision(ctx)) return fail("the mmproj has no vision encoder", 1);
     const int n_embd = geo.out_dim;   // llama_model_n_embd_inp vaut 0 avec vocab_only ; la largeur de sortie du mmproj (2048)
-    std::fprintf(stderr, "strata-vision-vk: chargé en %.1f s sur %s, n_embd %d, limite %d jetons\n",
-                 std::chrono::duration<double>(clock::now() - load_t0).count(), cpu ? "le CPU (ggml)" : ggml_backend_dev_description(dev), n_embd,
+    std::fprintf(stderr, "strata-vision-vk: loaded in %.1f s on %s, n_embd %d, limit %d tokens\n",
+                 std::chrono::duration<double>(clock::now() - load_t0).count(), cpu ? "the CPU (ggml)" : ggml_backend_dev_description(dev), n_embd,
                  max_tokens);
 
     std::printf("READY %d mtmd\n", n_embd);
@@ -244,7 +262,7 @@ int main(int argc, char** argv) {
         if (!ok) { std::printf("ERR cannot write %s\n", out.c_str()); std::fflush(stdout); continue; }
         const double ms = std::chrono::duration<double, std::milli>(clock::now() - t0).count();
         if (std::getenv("STRATA_VIT_PROF"))
-            std::fprintf(stderr, "vit-prof: préparation %.1f ms, tour %.1f ms\n", std::chrono::duration<double, std::milli>(t_prep - t0).count(),
+            std::fprintf(stderr, "vit-prof: preprocessing %.1f ms, tower %.1f ms\n", std::chrono::duration<double, std::milli>(t_prep - t0).count(),
                          std::chrono::duration<double, std::milli>(t_enc - t_prep).count());
         std::printf("OK %d %d %d %.0f\n", n_expect, nx, ny, ms);
         std::fflush(stdout);

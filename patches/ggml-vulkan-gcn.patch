@@ -6,7 +6,7 @@ index c5cf921..4d4b0e0 100644
          }
      }
  
-+    // vision-igpu (copie locale) : GGML_VK_FA_SCALAR="Br,Bc,row_split,wg,d_split,staging" (0 = garder ; staging 1/2 = non/oui) pour les lots de plus de 64 lignes
++    // vision-igpu: GGML_VK_FA_SCALAR="Br,Bc,row_split,wg,d_split,staging" (0 = keep the default; staging 1/2 = off/on), for batches of more than 64 rows
 +    static const char * fa_over = getenv("GGML_VK_FA_SCALAR");
 +    if (fa_over && n_rows > 64) {
 +        unsigned br = 0, bc = 0, rs = 0, wg = 0, ds = 0, st = 0;
@@ -21,7 +21,7 @@ index c5cf921..4d4b0e0 100644
 +        if (ggml_vk_flash_attn_scalar_shmem_support(device, t, hsk, hsv, f32acc, k_type, v_type)) {
 +            result = t;
 +        } else {
-+            fprintf(stderr, "GGML_VK_FA_SCALAR=%s refusé (mémoire partagée)\n", fa_over);
++            fprintf(stderr, "GGML_VK_FA_SCALAR=%s rejected (shared memory)\n", fa_over);
 +        }
 +    }
 +
