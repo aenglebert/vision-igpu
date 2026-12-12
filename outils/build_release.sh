@@ -15,7 +15,7 @@ cmake -S . -B $B -G Ninja -DCMAKE_BUILD_TYPE=Release \
 cmake --build $B --target strata-vision-vk
 rm -rf "$B/$NAME" && mkdir "$B/$NAME"
 cp $B/strata-vision-vk LICENSE THIRD_PARTY.md "$B/$NAME/"
-tar -C $B -czf "$B/$NAME.tar.gz" "$NAME"
+tar -C $B --owner=0 --group=0 --numeric-owner --sort=name -czf "$B/$NAME.tar.gz" "$NAME"
 (cd $B && sha256sum "$NAME.tar.gz" > SHA256SUMS)
 echo "== ldd"; ldd $B/strata-vision-vk
 echo "== highest glibc symbol version"; objdump -T $B/strata-vision-vk | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n 1

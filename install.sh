@@ -28,7 +28,7 @@ while [ $# -gt 0 ]; do
         --binary) BINARY=$2; shift 2 ;;
         --apply) APPLY=1; shift ;;
         --restore) RESTORE=1; shift ;;
-        -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
         *) echo "unknown option $1 (see --help)"; exit 2 ;;
     esac
 done
@@ -49,6 +49,9 @@ say "1/6 system"
 [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ] || die "the prebuilt binary is for Linux x86_64 only (build from source otherwise)"
 GLIBC=$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $2}')
 echo "glibc ${GLIBC:-unknown} (the release binary needs 2.38 or newer)"
+if [ -z "$BINARY" ] && [ -n "$GLIBC" ] && [ "$(printf '2.38\n%s\n' "$GLIBC" | sort -V | head -n 1)" != 2.38 ]; then
+    die "glibc $GLIBC is older than 2.38: build from source (README.md) and pass --binary build/strata-vision-vk"
+fi
 VK=
 for d in /usr/lib /usr/lib64 /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu /lib64; do
     [ -e "$d/libvulkan.so.1" ] && VK="$d/libvulkan.so.1" && break
